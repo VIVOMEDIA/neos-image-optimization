@@ -6,8 +6,8 @@ no Node.js packages and no shell calls.
 
 | Compared with | Result with ImageMagick |
 |---|---|
-| `jpegtran -optimize -progressive` | **identical files**, byte for byte (62 of 62 JPEGs) |
-| `optipng -o2` | **0.4% larger** in total, 2.4% for the worst image (34 PNGs) |
+| `jpegtran -optimize -progressive` | **identical files** |
+| `optipng -o2` | **slightly larger (~0.4%)**  |
 
 > **Only ImageMagick provides the full savings.** Use the `Imagick` driver (`Neos.Imagine.driver`). 
 
