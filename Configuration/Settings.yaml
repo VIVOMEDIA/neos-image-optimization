@@ -1,0 +1,20 @@
+VIVOMEDIA:
+  ImageOptimization:
+    png:
+      # Encode generated PNGs again with several settings and keep the smallest result (lossless)
+      enabled: true
+
+Neos:
+  Media:
+    image:
+      defaultOptions:
+        # JPEG chroma subsampling 4:2:0
+        jpeg_sampling_factors: [2]
+        # Progressive JPEGs
+        interlace: '%\Imagine\Image\ImageInterface::INTERLACE_PLANE%'
+        # Interlace only these formats. Proposed for Neos, until then provided by this package.
+        interlaceFormats: ['jpg', 'jpeg']
+        # 0 to 9, lossless. Neos ignores a configured level so far, this package applies it.
+        png_compression_level: 9
+        # Save an alpha channel only if the image has transparency (Imagine 1.6)
+        alpha_channel: '%\Imagine\Image\ImageInterface::ALPHACHANNEL_AUTO%'

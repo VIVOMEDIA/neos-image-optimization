@@ -1,0 +1,27 @@
+{
+    "name": "vivomedia/neos-image-optimization",
+    "type": "neos-package",
+    "description": "Smaller JPEG and PNG thumbnails for Neos without external tools like jpegtran or optipng",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "neos/flow": "^8.4 || ^9.0",
+        "neos/media": "^8.4 || ^9.0",
+        "imagine/imagine": "^1.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "VIVOMEDIA\\ImageOptimization\\": "Classes"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "VIVOMEDIA\\ImageOptimization\\Tests\\": "Tests"
+        }
+    },
+    "extra": {
+        "neos": {
+            "package-key": "VIVOMEDIA.ImageOptimization"
+        }
+    }
+}
