@@ -1,5 +1,8 @@
 # VIVOMEDIA.ImageOptimization
 
+[![Packagist Version](https://img.shields.io/packagist/v/vivomedia/neos-image-optimization)](https://packagist.org/packages/vivomedia/neos-image-optimization)
+[![Packagist Downloads](https://img.shields.io/packagist/dt/vivomedia/neos-image-optimization)](https://packagist.org/packages/vivomedia/neos-image-optimization/stats)
+
 **Replaces `jpegtran` and `optipng` for the images Neos generates.** Neos 8.4 and 9 create JPEG and PNG thumbnails of
 practically the same size, using only the image library that Neos already works with. There are no binaries to install,
 no Node.js packages and no shell calls.
@@ -10,6 +13,30 @@ no Node.js packages and no shell calls.
 | `optipng -o2` | **slightly larger (~0.4%)**  |
 
 > **Only ImageMagick provides the full savings.** Use the `Imagick` driver (`Neos.Imagine.driver`). 
+
+## Installation
+
+Requires PHP 8.2+ and Neos 8.4 or 9.
+
+```bash
+composer require vivomedia/neos-image-optimization
+```
+
+The package works without further configuration. For the full savings, select the `Imagick` driver (needs the PHP
+extension `imagick`):
+
+```yaml
+Neos:
+  Imagine:
+    driver: Imagick
+```
+
+Existing thumbnails only change once they are generated again:
+
+```bash
+./flow media:clearthumbnails
+./flow flow:cache:flushone --identifier Neos_Fusion_Content
+```
 
 ## PNG: lossless compaction
 
@@ -62,10 +89,3 @@ with the configured level.
 
 Neos does not know `interlaceFormats` yet and overwrites `png_compression_level`. `MediaSettingsAspect` makes both work
 the way they are proposed for the core, so the configuration can stay as it is once Neos supports them.
-
-Existing thumbnails only change once they are generated again:
-
-```bash
-./flow media:clearthumbnails
-./flow flow:cache:flushone --identifier Neos_Fusion_Content
-```
