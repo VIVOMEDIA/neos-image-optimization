@@ -9,6 +9,9 @@
         "neos/media": "^8.4 || ^9.0",
         "imagine/imagine": "^1.6"
     },
+    "replace": {
+        "vivomedia/neos-jpeg-pagespeed-optimization": "*"
+    },
     "autoload": {
         "psr-4": {
             "VIVOMEDIA\\ImageOptimization\\": "Classes"
